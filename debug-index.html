@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AbottsPlay - Debug Mode</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        #debug-panel {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 400px;
+            max-height: 100vh;
+            overflow-y: auto;
+            background: rgba(0,0,0,0.9);
+            color: #0f0;
+            padding: 20px;
+            font-size: 12px;
+            z-index: 99999;
+            border-left: 2px solid #0f0;
+        }
+        #debug-panel h3 {
+            margin: 0 0 10px 0;
+            color: #fff;
+        }
+        .log-entry {
+            margin: 5px 0;
+            padding: 5px;
+            background: rgba(0,255,0,0.1);
+            border-left: 2px solid #0f0;
+        }
+        .log-error {
+            background: rgba(255,0,0,0.2);
+            border-left: 2px solid #f00;
+            color: #f00;
+        }
+        .log-warn {
+            background: rgba(255,255,0,0.1);
+            border-left: 2px solid #ff0;
+            color: #ff0;
+        }
+    </style>
+    <link rel="stylesheet" crossorigin href="./assets/index-DoqRkxlz.css">
+</head>
+<body>
+    <div id="debug-panel">
+        <h3>🔍 Debug Panel</h3>
+        <div id="debug-logs"></div>
+    </div>
+    <div id="root"></div>
+    
+    <script>
+        const debugLogs = document.getElementById('debug-logs');
+        
+        function addLog(message, type = 'info') {
+            const entry = document.createElement('div');
+            entry.className = 'log-entry' + (type === 'error' ? ' log-error' : type === 'warn' ? ' log-warn' : '');
+            entry.textContent = new Date().toLocaleTimeString() + ' - ' + message;
+            debugLogs.appendChild(entry);
+            debugLogs.scrollTop = debugLogs.scrollHeight;
+        }
+        
+        // Capturar erros
+        window.addEventListener('error', (e) => {
+            addLog('ERROR: ' + e.message + ' at ' + e.filename + ':' + e.lineno, 'error');
+        });
+        
+        window.addEventListener('unhandledrejection', (e) => {
+            addLog('PROMISE ERROR: ' + e.reason, 'error');
+        });
+        
+        // Interceptar console
+        const originalLog = console.log;
+        const originalError = console.error;
+        const originalWarn = console.warn;
+        
+        console.log = function(...args) {
+            addLog('LOG: ' + args.join(' '));
+            originalLog.apply(console, args);
+        };
+        
+        console.error = function(...args) {
+            addLog('ERROR: ' + args.join(' '), 'error');
+            originalError.apply(console, args);
+        };
+        
+        console.warn = function(...args) {
+            addLog('WARN: ' + args.join(' '), 'warn');
+            originalWarn.apply(console, args);
+        };
+        
+        addLog('Debug panel initialized');
+        addLog('Loading React app...');
+        
+        // Verificar se root existe
+        setTimeout(() => {
+            const root = document.getElementById('root');
+            if (root) {
+                addLog('Root element found: ' + (root.innerHTML ? 'Has content' : 'Empty'));
+                if (!root.innerHTML) {
+                    addLog('WARNING: Root is empty after 2s - React may not have rendered', 'warn');
+                }
+            } else {
+                addLog('ERROR: Root element not found!', 'error');
+            }
+        }, 2000);
+    </script>
+    
+    <script type="module" crossorigin src="./assets/index-CnWrEoqM.js"></script>
+</body>
+</html>

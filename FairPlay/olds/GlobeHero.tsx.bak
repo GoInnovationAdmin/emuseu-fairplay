@@ -1,0 +1,187 @@
+import type { Continent, ContinentID } from '../domain'
+import { useEffect, useRef, useCallback, useState } from 'react'
+import Globe from 'react-globe.gl'
+
+type Props = {
+	continents: Continent[]
+	onPick: (continentID: ContinentID) => void
+}
+
+type GlobePoint = {
+	id: ContinentID
+	name: string
+	lat: number
+	lng: number
+	color: string
+}
+
+const continentCoords: Record<ContinentID, { lat: number; lng: number }> = {
+	'south-america': { lat: -15, lng: -60 },
+	'central-america': { lat: 15, lng: -90 },
+	'north-america': { lat: 45, lng: -100 },
+	europe: { lat: 50, lng: 10 },
+	africa: { lat: 5, lng: 20 },
+	asia: { lat: 35, lng: 100 },
+	oceania: { lat: -25, lng: 135 },
+}
+
+export default function GlobeHero({ continents, onPick }: Props) {
+	return (
+		<div className='HeroFullscreen'>
+			<section className='GlobeHeroSection'>
+				<div className='GlobeHeroOverlay'>
+					<h1 className='GlobeHeroTitle'>Fairplay pelo Mundo</h1>
+					<p className='GlobeHeroSubtitle'>
+						Descubra historias inspiradoras de fairplay no esporte
+					</p>
+				</div>
+
+				<div className='GlobeFullscreen'>
+					<InteractiveGlobe continents={continents} onPick={onPick} />
+				</div>
+
+				<div className='GlobeInstructions'>
+					Mova o planeta e selecione o continente desejado
+				</div>
+			</section>
+		</div>
+	)
+}
+
+function InteractiveGlobe({
+	continents,
+	onPick,
+}: {
+	continents: Continent[]
+	onPick: (continentID: ContinentID) => void
+}) {
+	const globeRef = useRef<InstanceType<typeof Globe> | null>(null)
+	const containerRef = useRef<HTMLDivElement>(null)
+	const [dimensions, setDimensions] = useState({ width: 0, height: 0 })
+	const pauseTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+	const points: GlobePoint[] = continents.map((c) => ({
+		id: c.id,
+		name: c.name,
+		lat: continentCoords[c.id].lat,
+		lng: continentCoords[c.id].lng,
+		color: c.accent,
+	}))
+
+	const handlePointClick = useCallback(
+		(point: object) => {
+			const p = point as GlobePoint
+			onPick(p.id)
+		},
+		[onPick],
+	)
+
+	const pauseAutoRotate = useCallback(() => {
+		const globe = globeRef.current
+		if (!globe) return
+
+		globe.controls().autoRotate = false
+
+		if (pauseTimeoutRef.current) {
+			clearTimeout(pauseTimeoutRef.current)
+		}
+
+		pauseTimeoutRef.current = setTimeout(() => {
+			if (globeRef.current) {
+				globeRef.current.controls().autoRotate = true
+			}
+		}, 5000)
+	}, [])
+
+	useEffect(() => {
+		const updateDimensions = () => {
+			if (containerRef.current) {
+				setDimensions({
+					width: containerRef.current.clientWidth,
+					height: containerRef.current.clientHeight,
+				})
+			}
+		}
+
+		updateDimensions()
+		window.addEventListener('resize', updateDimensions)
+		return () => window.removeEventListener('resize', updateDimensions)
+	}, [])
+
+	useEffect(() => {
+		const globe = globeRef.current
+		if (globe) {
+			const controls = globe.controls()
+			controls.autoRotate = true
+			controls.autoRotateSpeed = 0.5
+			controls.enableZoom = false
+			const isMobile = window.innerWidth < 768
+			const altitude = isMobile ? 3.0 : 2.2
+			globe.pointOfView({ lat: 20, lng: 0, altitude })
+		}
+	}, [dimensions])
+
+	useEffect(() => {
+		const container = containerRef.current
+		if (!container) return
+
+		const handleInteraction = () => pauseAutoRotate()
+
+		container.addEventListener('mousedown', handleInteraction)
+		container.addEventListener('touchstart', handleInteraction)
+		container.addEventListener('wheel', handleInteraction)
+
+		return () => {
+			container.removeEventListener('mousedown', handleInteraction)
+			container.removeEventListener('touchstart', handleInteraction)
+			container.removeEventListener('wheel', handleInteraction)
+			if (pauseTimeoutRef.current) {
+				clearTimeout(pauseTimeoutRef.current)
+			}
+		}
+	}, [pauseAutoRotate])
+
+	return (
+		<div
+			ref={containerRef}
+			style={{
+				position: 'absolute',
+				inset: 0,
+				width: '100%',
+				height: '100%',
+			}}
+		>
+			{dimensions.width > 0 && dimensions.height > 0 && (
+				<Globe
+					ref={globeRef}
+					width={dimensions.width}
+					height={dimensions.height}
+					globeImageUrl='https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg'
+					bumpImageUrl='https://unpkg.com/three-globe/example/img/earth-topology.png'
+					backgroundImageUrl='https://unpkg.com/three-globe/example/img/night-sky.png'
+					atmosphereColor='#70f0ff'
+					atmosphereAltitude={0.2}
+					pointsData={points}
+					pointLat='lat'
+					pointLng='lng'
+					pointColor='color'
+					pointAltitude={0.01}
+					pointRadius={0.8}
+					pointLabel={() => ''}
+					labelsData={points}
+					labelLat='lat'
+					labelLng='lng'
+					labelText='name'
+					labelSize={1.5}
+					labelColor={() => 'rgba(255, 255, 255, 0.9)'}
+					labelDotRadius={0.4}
+					labelAltitude={0.02}
+					onLabelClick={handlePointClick}
+					onPointClick={handlePointClick}
+					enablePointerInteraction={true}
+				/>
+			)}
+
+		</div>
+	)
+}

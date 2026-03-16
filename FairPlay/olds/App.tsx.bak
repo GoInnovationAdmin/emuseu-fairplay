@@ -1,0 +1,93 @@
+import { useMemo, useState } from 'react'
+import type { ContinentID, CountryID, VideoProject } from './domain'
+import { continents, countriesByContinentID, projectsByCountryID } from './mockData'
+import GlobeHero from './components/GlobeHero'
+import CountryPicker from './components/CountryPicker'
+import VideoRails from './components/VideoRails'
+import VideoModal from './components/VideoModal'
+import ChatWidget from './components/ChatWidget'
+
+const steps = {
+	continent: 'continent',
+	country: 'country',
+	projects: 'projects',
+} as const
+
+type Step = (typeof steps)[keyof typeof steps]
+
+export default function App() {
+	const [step, setStep] = useState<Step>(steps.continent)
+	const [selectedContinentID, setSelectedContinentID] = useState<ContinentID | null>(null)
+	const [selectedCountryID, setSelectedCountryID] = useState<CountryID | null>(null)
+	const [activeVideo, setActiveVideo] = useState<VideoProject | null>(null)
+
+	const availableCountries = useMemo(() => {
+		if (!selectedContinentID) return []
+		return countriesByContinentID[selectedContinentID] ?? []
+	}, [selectedContinentID])
+
+	const projects = useMemo(() => {
+		if (!selectedCountryID) return []
+		return projectsByCountryID[selectedCountryID] ?? []
+	}, [selectedCountryID])
+
+	return (
+		<div className='AppRoot'>
+		<div className='TopBar'>
+				<div className='Brand'>
+					<div className='BrandMark' aria-hidden='true' />
+					<div className='BrandText'>
+						<div className='BrandTitle'>Comitê Fair Play</div>
+						<div className='BrandSubtitle'>Fairplay no esporte pelo mundo</div>
+					</div>
+				</div>
+			</div>
+
+			<main className='Main'>
+				<GlobeHero
+					continents={continents}
+					onPick={(continentID: ContinentID) => {
+						setSelectedContinentID(continentID)
+						setSelectedCountryID(null)
+						setStep(steps.country)
+					}}
+				/>
+
+				{step === steps.country && selectedContinentID && (
+					<div className='OverlayPanel'>
+						<CountryPicker
+							continent={continents.find((c: { id: ContinentID }) => c.id === selectedContinentID)!}
+							countries={availableCountries}
+							onBack={() => {
+								setStep(steps.continent)
+								setSelectedContinentID(null)
+								setSelectedCountryID(null)
+							}}
+							onPick={(countryID: CountryID) => {
+								setSelectedCountryID(countryID)
+								setStep(steps.projects)
+							}}
+						/>
+					</div>
+				)}
+
+				{step === steps.projects && selectedCountryID && (
+					<div className='OverlayPanel'>
+						<VideoRails
+							country={availableCountries.find((c: { id: CountryID }) => c.id === selectedCountryID)!}
+							projects={projects}
+							onBack={() => {
+								setStep(steps.country)
+								setSelectedCountryID(null)
+							}}
+							onPlay={(video: VideoProject) => setActiveVideo(video)}
+						/>
+					</div>
+				)}
+			</main>
+
+			<VideoModal video={activeVideo} onClose={() => setActiveVideo(null)} />
+			<ChatWidget onPlay={(video: VideoProject) => setActiveVideo(video)} />
+		</div>
+	)
+}

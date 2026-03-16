@@ -1,0 +1,49 @@
+[
+  {
+    "results": [
+      {
+        "id": 1,
+        "site_name": "Abotts",
+        "logo_url": "https://abotts.goinnovation.ai/1763671970415-s3i4s.avif",
+        "favicon_url": "https://abotts.goinnovation.ai/1763910732938-mp9z8.png",
+        "primary_color": "#e6620a",
+        "secondary_color": "#564d4d",
+        "created_at": "2025-11-20 20:45:13",
+        "updated_at": "2025-11-23 15:55:27",
+        "site_description": "ABOTTS \nAssociação Brasileira OTT e Streaming",
+        "site_keywords": "streaming, video, ott",
+        "og_image_url": "https://abotts.goinnovation.ai/1763913090709-6uoe95.avif",
+        "twitter_handle": null,
+        "organization_name": "Abotts - Associação Brasileira  de OTT e Streaming",
+        "organization_url": "https://www.abotts.com.br",
+        "organization_logo": "https://abotts.goinnovation.ai/1763913105725-dlp3fk.avif",
+        "contact_email": "coordenacao.associado@abotts.com.br",
+        "contact_phone": "+5511940849979",
+        "social_facebook": "https://www.facebook.com/abottsassociacao",
+        "social_instagram": "https://www.instagram.com/abotts_associacao/",
+        "social_linkedin": "https://www.linkedin.com/company/abottsassociacao/",
+        "social_youtube": null,
+        "footer_title": "Abotts",
+        "footer_description": "Associação Brasileira  de OTT e Streaming",
+        "google_analytics_id": "G-3P32HRYMP3"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "served_by": "v3-prod",
+      "served_by_region": "ENAM",
+      "served_by_primary": true,
+      "timings": {
+        "sql_duration_ms": 0.1724
+      },
+      "duration": 0.1724,
+      "changes": 0,
+      "last_row_id": 0,
+      "changed_db": false,
+      "size_after": 1355776,
+      "rows_read": 1,
+      "rows_written": 0,
+      "total_attempts": 1
+    }
+  }
+]

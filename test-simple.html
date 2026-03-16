@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste AbottsPlay</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(0,0,0,0.3);
+            padding: 40px;
+            border-radius: 10px;
+        }
+        h1 { margin-top: 0; }
+        .status { margin: 20px 0; padding: 15px; background: rgba(255,255,255,0.1); border-radius: 5px; }
+        .ok { background: rgba(0,255,0,0.2); }
+        .error { background: rgba(255,0,0,0.2); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✅ Teste de Infraestrutura - AbottsPlay</h1>
+        <p>Se você está vendo esta página, o R2 está funcionando corretamente!</p>
+        
+        <div class="status ok">
+            <strong>✓ R2 Bucket:</strong> Funcionando<br>
+            <strong>✓ Domínio:</strong> abotts.goinnovation.ai configurado<br>
+            <strong>✓ HTML:</strong> Sendo servido corretamente
+        </div>
+
+        <h2>Teste da API</h2>
+        <div id="api-status" class="status">Testando...</div>
+        
+        <h2>Informações</h2>
+        <ul>
+            <li><strong>Frontend:</strong> https://abotts.goinnovation.ai/index.html</li>
+            <li><strong>API:</strong> https://abottsplay-api.guerra-996.workers.dev</li>
+            <li><strong>Esta página:</strong> https://abotts.goinnovation.ai/test-simple.html</li>
+        </ul>
+    </div>
+
+    <script>
+        // Testar API
+        fetch('https://abottsplay-api.guerra-996.workers.dev/api/content')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('api-status').innerHTML = 
+                    '<strong>✓ API:</strong> Funcionando<br>' +
+                    '<strong>Resposta:</strong> ' + JSON.stringify(data).substring(0, 100) + '...';
+                document.getElementById('api-status').className = 'status ok';
+            })
+            .catch(error => {
+                document.getElementById('api-status').innerHTML = 
+                    '<strong>✗ API:</strong> Erro<br>' +
+                    '<strong>Mensagem:</strong> ' + error.message;
+                document.getElementById('api-status').className = 'status error';
+            });
+    </script>
+</body>
+</html>

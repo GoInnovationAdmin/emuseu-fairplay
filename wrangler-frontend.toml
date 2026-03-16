@@ -1,0 +1,18 @@
+name = "play-emuseudoesporte-frontend"
+main = "src/worker/frontend.ts"
+compatibility_date = "2024-01-01"
+account_id = "d03dc5e628efe2ccc2789651f2d3ef86"
+
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "play-emuseudoesporte"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "play-emuseudoesporte-db"
+database_id = "12daed14-784f-44d3-8a5b-c899fd0e56a8"
+
+# Rotas específicas para o eMuseu do Esporte
+[[routes]]
+pattern = "play.emuseudoesporte.com.br/*"
+zone_name = "emuseudoesporte.com.br"

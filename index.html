@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8" />
+		<link rel="icon" id="favicon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'/>" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+		<meta name="google" content="notranslate" />
+		<title id="page-title" class="notranslate">Carregando...</title>
+		<meta name="description" content="Associação Latino Americana de OTT e Streaming" />
+		
+		<!-- Open Graph / Facebook -->
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="GoPlay" />
+		<meta property="og:description" content="Associação Latino Americana de OTT e Streaming" />
+		<meta property="og:site_name" content="GoPlay" />
+		
+		<!-- Twitter -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="GoPlay" />
+		<meta name="twitter:description" content="Associação Latino Americana de OTT e Streaming" />
+		
+		<!-- Preconnect para melhorar performance de imagens -->
+		<link rel="preconnect" href="https://play.goinnovation.ai" />
+		<link rel="dns-prefetch" href="https://play.goinnovation.ai" />
+		<link rel="preconnect" href="https://img.youtube.com" />
+		<link rel="dns-prefetch" href="https://img.youtube.com" />
+		
+		<!-- Preconnect para API eMuseu e CDN do globo -->
+		<link rel="preconnect" href="https://api.play.emuseudoesporte.com.br" />
+		<link rel="dns-prefetch" href="https://api.play.emuseudoesporte.com.br" />
+		<link rel="preconnect" href="https://unpkg.com" crossorigin />
+		<link rel="dns-prefetch" href="https://unpkg.com" />
+		
+		<!-- Preload da API principal - inicia fetch antes do JS carregar -->
+		<link rel="preload" href="https://api.play.emuseudoesporte.com.br/api/content/all-types" as="fetch" crossorigin="anonymous" />
+		<link rel="preload" href="https://api.play.emuseudoesporte.com.br/api/settings" as="fetch" crossorigin="anonymous" />
+	</head>
+	<body>
+		<div id="root"></div>
+		<script type="module" src="/src/main.tsx"></script>
+	</body>
+</html>

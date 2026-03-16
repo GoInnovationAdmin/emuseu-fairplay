@@ -1,0 +1,143 @@
+[
+  {
+    "results": [
+      {
+        "id": 1,
+        "label": "Home",
+        "type": "custom_url",
+        "target_id": null,
+        "custom_url": "https://abotts.goinnovation.ai/",
+        "display_order": 0,
+        "is_active": 1,
+        "created_at": "2025-11-20 17:24:28",
+        "updated_at": "2025-11-23 13:28:23",
+        "hide_from_menu": 0,
+        "thumb_format": "16:9",
+        "randomize_order": 0,
+        "auto_scroll": 0
+      },
+      {
+        "id": 2,
+        "label": "Streaming Academy",
+        "type": "content_type",
+        "target_id": null,
+        "custom_url": null,
+        "display_order": 5,
+        "is_active": 1,
+        "created_at": "2025-11-20 17:24:28",
+        "updated_at": "2025-11-24 15:09:34",
+        "hide_from_menu": 0,
+        "thumb_format": "16:9",
+        "randomize_order": 0,
+        "auto_scroll": 0
+      },
+      {
+        "id": 3,
+        "label": "Abotts Series",
+        "type": "content_type",
+        "target_id": null,
+        "custom_url": null,
+        "display_order": 3,
+        "is_active": 1,
+        "created_at": "2025-11-20 17:24:28",
+        "updated_at": "2025-11-24 15:09:20",
+        "hide_from_menu": 0,
+        "thumb_format": "16:9",
+        "randomize_order": 0,
+        "auto_scroll": 0
+      },
+      {
+        "id": 4,
+        "label": "Abotts Cast",
+        "type": "content_type",
+        "target_id": null,
+        "custom_url": null,
+        "display_order": 2,
+        "is_active": 1,
+        "created_at": "2025-11-20 17:24:28",
+        "updated_at": "2025-11-24 15:09:07",
+        "hide_from_menu": 0,
+        "thumb_format": "16:9",
+        "randomize_order": 0,
+        "auto_scroll": 0
+      },
+      {
+        "id": 6,
+        "label": "Streaming Ladies",
+        "type": "content_type",
+        "target_id": null,
+        "custom_url": null,
+        "display_order": 4,
+        "is_active": 1,
+        "created_at": "2025-11-20 19:28:25",
+        "updated_at": "2025-11-21 02:01:13",
+        "hide_from_menu": 0,
+        "thumb_format": "16:9",
+        "randomize_order": 0,
+        "auto_scroll": 0
+      },
+      {
+        "id": 7,
+        "label": "Sobre a Abotts",
+        "type": "content_type",
+        "target_id": null,
+        "custom_url": null,
+        "display_order": 1,
+        "is_active": 1,
+        "created_at": "2025-11-21 01:49:16",
+        "updated_at": "2025-11-24 15:08:44",
+        "hide_from_menu": 0,
+        "thumb_format": "16:9",
+        "randomize_order": 1,
+        "auto_scroll": 0
+      },
+      {
+        "id": 10,
+        "label": "Associados",
+        "type": "content_type",
+        "target_id": null,
+        "custom_url": null,
+        "display_order": 7,
+        "is_active": 1,
+        "created_at": "2025-11-21 15:25:46",
+        "updated_at": "2025-11-21 20:57:56",
+        "hide_from_menu": 1,
+        "thumb_format": "mini-16:9",
+        "randomize_order": 1,
+        "auto_scroll": 1
+      },
+      {
+        "id": 11,
+        "label": "Shorts",
+        "type": "content_type",
+        "target_id": null,
+        "custom_url": null,
+        "display_order": 6,
+        "is_active": 1,
+        "created_at": "2025-11-24 15:10:03",
+        "updated_at": "2025-11-24 15:10:03",
+        "hide_from_menu": 1,
+        "thumb_format": "9:16",
+        "randomize_order": 1,
+        "auto_scroll": 0
+      }
+    ],
+    "success": true,
+    "meta": {
+      "served_by": "v3-prod",
+      "served_by_region": "ENAM",
+      "served_by_primary": true,
+      "timings": {
+        "sql_duration_ms": 0.2952
+      },
+      "duration": 0.2952,
+      "changes": 0,
+      "last_row_id": 0,
+      "changed_db": false,
+      "size_after": 1355776,
+      "rows_read": 8,
+      "rows_written": 0,
+      "total_attempts": 1
+    }
+  }
+]

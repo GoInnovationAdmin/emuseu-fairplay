@@ -1,0 +1,23 @@
+name = "play-emuseudoesporte-api"
+main = "src/worker/index.ts"
+compatibility_date = "2024-01-01"
+account_id = "d03dc5e628efe2ccc2789651f2d3ef86"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "play-emuseudoesporte-db"
+database_id = "12daed14-784f-44d3-8a5b-c899fd0e56a8"
+
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "play-emuseudoesporte"
+
+# Rotas específicas para a API do eMuseu do Esporte
+[[routes]]
+pattern = "api.play.emuseudoesporte.com.br/*"
+zone_name = "emuseudoesporte.com.br"
+
+[vars]
+ENVIRONMENT = "production"
+R2_PUBLIC_URL = "https://play.emuseudoesporte.com.br"
+ADMIN_SECRET_KEY = "M@rcelo12"

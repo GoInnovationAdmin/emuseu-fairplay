@@ -1,0 +1,329 @@
+/* Container */
+.avatar2d-container {
+	width: 100%;
+	height: 180px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	position: relative;
+	background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+	border-radius: 16px;
+	margin-bottom: 12px;
+	overflow: hidden;
+}
+
+/* Character wrapper */
+.avatar2d-character {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+/* Glow effect behind face */
+.avatar2d-glow {
+	position: absolute;
+	width: 120px;
+	height: 120px;
+	background: radial-gradient(circle, rgba(99, 179, 237, 0.4) 0%, transparent 70%);
+	border-radius: 50%;
+	top: -10px;
+	animation: glow-pulse 3s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+	0%, 100% { transform: scale(1); opacity: 0.6; }
+	50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+/* Face/Head */
+.avatar2d-face {
+	width: 90px;
+	height: 90px;
+	background: linear-gradient(145deg, #4fd1c5 0%, #38b2ac 50%, #319795 100%);
+	border-radius: 50%;
+	position: relative;
+	box-shadow:
+		0 4px 20px rgba(79, 209, 197, 0.4),
+		inset 0 -4px 10px rgba(0, 0, 0, 0.2),
+		inset 0 4px 10px rgba(255, 255, 255, 0.2);
+	z-index: 2;
+}
+
+/* Antenna */
+.avatar2d-antenna {
+	position: absolute;
+	top: -20px;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 4px;
+	height: 20px;
+	background: linear-gradient(to top, #38b2ac, #63b3ed);
+	border-radius: 2px;
+}
+
+.avatar2d-antenna-ball {
+	position: absolute;
+	top: -8px;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 12px;
+	height: 12px;
+	background: linear-gradient(145deg, #63b3ed, #4299e1);
+	border-radius: 50%;
+	box-shadow: 0 0 10px rgba(99, 179, 237, 0.8);
+	animation: antenna-glow 2s ease-in-out infinite;
+}
+
+@keyframes antenna-glow {
+	0%, 100% { box-shadow: 0 0 10px rgba(99, 179, 237, 0.8); }
+	50% { box-shadow: 0 0 20px rgba(99, 179, 237, 1), 0 0 30px rgba(99, 179, 237, 0.5); }
+}
+
+/* Eyes container */
+.avatar2d-eyes {
+	display: flex;
+	justify-content: center;
+	gap: 20px;
+	padding-top: 28px;
+}
+
+/* Individual eye */
+.avatar2d-eye {
+	width: 20px;
+	height: 24px;
+	background: #1a202c;
+	border-radius: 10px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Pupil */
+.avatar2d-pupil {
+	width: 10px;
+	height: 10px;
+	background: #63b3ed;
+	border-radius: 50%;
+	box-shadow: 0 0 8px rgba(99, 179, 237, 0.8);
+}
+
+/* Mouth */
+.avatar2d-mouth {
+	width: 30px;
+	height: 8px;
+	background: #1a202c;
+	border-radius: 0 0 15px 15px;
+	margin: 12px auto 0;
+	box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Body wrapper */
+.avatar2d-body-wrap {
+	position: relative;
+	margin-top: -5px;
+}
+
+/* Body */
+.avatar2d-body {
+	width: 70px;
+	height: 50px;
+	background: linear-gradient(145deg, #4fd1c5 0%, #38b2ac 50%, #319795 100%);
+	border-radius: 0 0 35px 35px;
+	box-shadow:
+		0 4px 15px rgba(79, 209, 197, 0.3),
+		inset 0 -4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Arms */
+.avatar2d-arm {
+	position: absolute;
+	width: 16px;
+	height: 40px;
+	background: linear-gradient(145deg, #4fd1c5, #38b2ac);
+	border-radius: 8px;
+	top: 5px;
+	box-shadow: 0 2px 8px rgba(79, 209, 197, 0.3);
+}
+
+.avatar2d-arm-left {
+	left: -20px;
+	transform-origin: top center;
+}
+
+.avatar2d-arm-right {
+	right: -20px;
+	transform-origin: top center;
+}
+
+/* Hands */
+.avatar2d-hand {
+	position: absolute;
+	bottom: -8px;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 14px;
+	height: 14px;
+	background: linear-gradient(145deg, #4fd1c5, #38b2ac);
+	border-radius: 50%;
+}
+
+/* ========== IDLE STATE ========== */
+.avatar2d--idle .avatar2d-face {
+	animation: idle-float 3s ease-in-out infinite;
+}
+
+.avatar2d--idle .avatar2d-pupil {
+	animation: idle-look 4s ease-in-out infinite;
+}
+
+.avatar2d--idle .avatar2d-eye {
+	animation: idle-blink 4s ease-in-out infinite;
+}
+
+@keyframes idle-float {
+	0%, 100% { transform: translateY(0); }
+	50% { transform: translateY(-3px); }
+}
+
+@keyframes idle-look {
+	0%, 100% { transform: translateX(0); }
+	25% { transform: translateX(-2px); }
+	75% { transform: translateX(2px); }
+}
+
+@keyframes idle-blink {
+	0%, 90%, 100% { transform: scaleY(1); }
+	95% { transform: scaleY(0.1); }
+}
+
+/* ========== WAVING STATE ========== */
+.avatar2d--waving .avatar2d-arm-right {
+	animation: wave-arm 0.4s ease-in-out infinite alternate;
+}
+
+.avatar2d--waving .avatar2d-face {
+	animation: wave-tilt 0.8s ease-in-out infinite;
+}
+
+.avatar2d--waving .avatar2d-mouth {
+	height: 12px;
+	border-radius: 15px;
+}
+
+.avatar2d--waving .avatar2d-antenna-ball {
+	animation: wave-antenna 0.3s ease-in-out infinite;
+}
+
+@keyframes wave-arm {
+	0% { transform: rotate(-30deg); }
+	100% { transform: rotate(-60deg); }
+}
+
+@keyframes wave-tilt {
+	0%, 100% { transform: rotate(0deg) translateY(0); }
+	50% { transform: rotate(5deg) translateY(-2px); }
+}
+
+@keyframes wave-antenna {
+	0%, 100% { transform: translateX(-50%) rotate(-5deg); }
+	50% { transform: translateX(-50%) rotate(5deg); }
+}
+
+/* ========== THINKING STATE ========== */
+.avatar2d--thinking .avatar2d-face {
+	animation: thinking-tilt 2s ease-in-out infinite;
+}
+
+.avatar2d--thinking .avatar2d-pupil {
+	animation: thinking-look 2s ease-in-out infinite;
+}
+
+.avatar2d--thinking .avatar2d-mouth {
+	width: 15px;
+	height: 15px;
+	border-radius: 50%;
+	margin-top: 10px;
+}
+
+.avatar2d--thinking .avatar2d-antenna-ball {
+	animation: thinking-antenna 1s ease-in-out infinite;
+}
+
+@keyframes thinking-tilt {
+	0%, 100% { transform: rotate(0deg); }
+	25% { transform: rotate(-5deg); }
+	75% { transform: rotate(5deg); }
+}
+
+@keyframes thinking-look {
+	0%, 100% { transform: translate(0, 0); }
+	25% { transform: translate(-3px, -2px); }
+	75% { transform: translate(3px, -2px); }
+}
+
+@keyframes thinking-antenna {
+	0%, 100% { box-shadow: 0 0 10px rgba(99, 179, 237, 0.8); background: #63b3ed; }
+	50% { box-shadow: 0 0 25px rgba(251, 191, 36, 1); background: #fbbf24; }
+}
+
+/* Thinking dots */
+.avatar2d-thinking-dots {
+	position: absolute;
+	top: 15px;
+	right: 25px;
+	display: flex;
+	gap: 6px;
+}
+
+.avatar2d-thinking-dots span {
+	width: 10px;
+	height: 10px;
+	background: linear-gradient(145deg, #63b3ed, #4299e1);
+	border-radius: 50%;
+	box-shadow: 0 0 8px rgba(99, 179, 237, 0.6);
+	animation: thinking-dot 1.4s ease-in-out infinite;
+}
+
+.avatar2d-thinking-dots span:nth-child(2) {
+	animation-delay: 0.2s;
+}
+
+.avatar2d-thinking-dots span:nth-child(3) {
+	animation-delay: 0.4s;
+}
+
+@keyframes thinking-dot {
+	0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+	40% { transform: scale(1.2); opacity: 1; }
+}
+
+/* ========== SPEAKING STATE ========== */
+.avatar2d--speaking .avatar2d-face {
+	animation: speaking-bounce 0.6s ease-in-out infinite;
+}
+
+.avatar2d--speaking .avatar2d-mouth {
+	animation: speaking-mouth 0.15s ease-in-out infinite alternate;
+}
+
+.avatar2d--speaking .avatar2d-antenna-ball {
+	animation: speaking-antenna 0.3s ease-in-out infinite;
+}
+
+@keyframes speaking-bounce {
+	0%, 100% { transform: translateY(0) rotate(0deg); }
+	25% { transform: translateY(-2px) rotate(2deg); }
+	75% { transform: translateY(-2px) rotate(-2deg); }
+}
+
+@keyframes speaking-mouth {
+	0% { transform: scaleY(0.6); height: 6px; }
+	100% { transform: scaleY(1.4); height: 14px; }
+}
+
+@keyframes speaking-antenna {
+	0%, 100% { box-shadow: 0 0 15px rgba(99, 179, 237, 1); }
+	50% { box-shadow: 0 0 25px rgba(72, 187, 120, 1); }
+}

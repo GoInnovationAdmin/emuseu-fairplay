@@ -1,0 +1,59 @@
+[
+  {
+    "results": [
+      {
+        "key": "site_name",
+        "value": "AbottsPlay",
+        "description": "Nome da plataforma",
+        "updated_at": "2025-11-20 16:43:49"
+      },
+      {
+        "key": "site_logo_url",
+        "value": "",
+        "description": "URL do logo do site",
+        "updated_at": "2025-11-20 16:43:49"
+      },
+      {
+        "key": "site_description",
+        "value": "Sua plataforma de streaming favorita",
+        "description": "Descrição do site",
+        "updated_at": "2025-11-20 16:43:49"
+      },
+      {
+        "key": "hero_title",
+        "value": "Bem-vindo ao AbottsPlay",
+        "description": "Título do hero da homepage",
+        "updated_at": "2025-11-20 16:43:49"
+      },
+      {
+        "key": "hero_subtitle",
+        "value": "Assista aos melhores conteúdos",
+        "description": "Subtítulo do hero da homepage",
+        "updated_at": "2025-11-20 16:43:49"
+      },
+      {
+        "key": "hero_background_url",
+        "value": "",
+        "description": "URL do background do hero",
+        "updated_at": "2025-11-20 16:43:49"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "served_by": "v3-prod",
+      "served_by_region": "ENAM",
+      "served_by_primary": true,
+      "timings": {
+        "sql_duration_ms": 0.3022
+      },
+      "duration": 0.3022,
+      "changes": 0,
+      "last_row_id": 0,
+      "changed_db": false,
+      "size_after": 1355776,
+      "rows_read": 6,
+      "rows_written": 0,
+      "total_attempts": 1
+    }
+  }
+]

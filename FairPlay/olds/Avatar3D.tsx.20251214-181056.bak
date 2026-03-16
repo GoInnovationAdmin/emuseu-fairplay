@@ -1,0 +1,293 @@
+import { useRef, useEffect, useState } from 'react'
+import { Canvas, useFrame } from '@react-three/fiber'
+import { useGLTF, OrbitControls } from '@react-three/drei'
+import * as THREE from 'three'
+
+const AVATAR_URL = 'https://models.readyplayer.me/64bfa15f0e72c63d7c3934a6.glb'
+
+type AvatarModelProps = {
+	isSpeaking: boolean
+	isThinking: boolean
+}
+
+type AvatarRig = {
+	leftUpperArm: THREE.Bone | null
+	leftLowerArm: THREE.Bone | null
+	leftHand: THREE.Bone | null
+	rightUpperArm: THREE.Bone | null
+	rightLowerArm: THREE.Bone | null
+	rightHand: THREE.Bone | null
+	head: THREE.Bone | null
+	spine: THREE.Bone | null
+}
+
+const defaultRig: AvatarRig = {
+	leftUpperArm: null,
+	leftLowerArm: null,
+	leftHand: null,
+	rightUpperArm: null,
+	rightLowerArm: null,
+	rightHand: null,
+	head: null,
+	spine: null,
+}
+
+function pickBone(bones: THREE.Bone[], patterns: RegExp[]) {
+	return (
+		bones.find((b) => patterns.some((p) => p.test(b.name))) ??
+		bones.find((b) => patterns.some((p) => p.test(b.name.toLowerCase()))) ??
+		null
+	)
+}
+
+function getBones(scene: THREE.Object3D) {
+	const bones: THREE.Bone[] = []
+	scene.traverse((obj) => {
+		if (obj instanceof THREE.Bone) bones.push(obj)
+	})
+	return bones
+}
+
+type BaseArmPose = {
+	leftUpperArm: THREE.Quaternion | null
+	leftLowerArm: THREE.Quaternion | null
+	leftHand: THREE.Quaternion | null
+	rightUpperArm: THREE.Quaternion | null
+	rightLowerArm: THREE.Quaternion | null
+	rightHand: THREE.Quaternion | null
+}
+
+const defaultBaseArmPose: BaseArmPose = {
+	leftUpperArm: null,
+	leftLowerArm: null,
+	leftHand: null,
+	rightUpperArm: null,
+	rightLowerArm: null,
+	rightHand: null,
+}
+
+function applyPose({
+	bone,
+	base,
+	delta,
+	weight,
+}: {
+	bone: THREE.Bone
+	base: THREE.Quaternion
+	delta: THREE.Quaternion
+	weight: number
+}) {
+	const target = base.clone().multiply(delta)
+	bone.quaternion.slerp(target, weight)
+}
+
+function AvatarModel({ isSpeaking, isThinking, isWaving }: AvatarModelProps & { isWaving: boolean }) {
+	const { scene } = useGLTF(AVATAR_URL)
+	const rigRef = useRef<AvatarRig>(defaultRig)
+	const sceneRef = useRef(scene)
+	const baseArmPoseRef = useRef<BaseArmPose>(defaultBaseArmPose)
+	const [mouthOpen, setMouthOpen] = useState(0)
+
+	useEffect(() => {
+		sceneRef.current = scene
+		const bones = getBones(scene)
+
+		rigRef.current = {
+			leftUpperArm: pickBone(bones, [
+				/mixamorig.*LeftArm/i,
+				/LeftArm/i,
+				/UpperArm_L/i,
+				/leftupperarm/i,
+				/arm_l/i,
+				/LeftShoulder/i,
+			]),
+			leftLowerArm: pickBone(bones, [
+				/mixamorig.*LeftForeArm/i,
+				/LeftForeArm/i,
+				/LeftLowerArm/i,
+				/LowerArm_L/i,
+				/leftlowerarm/i,
+				/forearm_l/i,
+			]),
+			leftHand: pickBone(bones, [/mixamorig.*LeftHand/i, /LeftHand/i, /hand_l/i]),
+			rightUpperArm: pickBone(bones, [
+				/mixamorig.*RightArm/i,
+				/RightArm/i,
+				/UpperArm_R/i,
+				/rightupperarm/i,
+				/arm_r/i,
+				/RightShoulder/i,
+			]),
+			rightLowerArm: pickBone(bones, [
+				/mixamorig.*RightForeArm/i,
+				/RightForeArm/i,
+				/RightLowerArm/i,
+				/LowerArm_R/i,
+				/rightlowerarm/i,
+				/forearm_r/i,
+			]),
+			rightHand: pickBone(bones, [/mixamorig.*RightHand/i, /RightHand/i, /hand_r/i]),
+			head: pickBone(bones, [/mixamorig.*Head/i, /Head/i]),
+			spine: pickBone(bones, [/mixamorig.*Spine/i, /Spine1/i, /^Spine$/i, /Spine2/i]),
+		}
+
+		const rig = rigRef.current
+		baseArmPoseRef.current = {
+			leftUpperArm: rig.leftUpperArm?.quaternion.clone() ?? null,
+			leftLowerArm: rig.leftLowerArm?.quaternion.clone() ?? null,
+			leftHand: rig.leftHand?.quaternion.clone() ?? null,
+			rightUpperArm: rig.rightUpperArm?.quaternion.clone() ?? null,
+			rightLowerArm: rig.rightLowerArm?.quaternion.clone() ?? null,
+			rightHand: rig.rightHand?.quaternion.clone() ?? null,
+		}
+	}, [scene])
+
+	useFrame((state) => {
+		const time = state.clock.elapsedTime
+		const rig = rigRef.current
+		const avatarScene = sceneRef.current
+		avatarScene.updateMatrixWorld(true)
+
+		const base = baseArmPoseRef.current
+		const idleUpperL = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, 1.35, 'XYZ'))
+		const idleUpperR = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, -1.35, 'XYZ'))
+		const idleLower = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, 0, 'XYZ'))
+
+		const waveUpper = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.05, 0.08, -0.65, 'XYZ'))
+		const waveLower = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.35, 0.12, 0.05, 'XYZ'))
+		const waveHand = new THREE.Quaternion().setFromEuler(
+			new THREE.Euler(0, 0, Math.sin(time * 7) * 0.45, 'XYZ'),
+		)
+
+		if (rig.leftUpperArm && base.leftUpperArm) {
+			applyPose({ bone: rig.leftUpperArm, base: base.leftUpperArm, delta: idleUpperL, weight: 0.22 })
+		}
+		if (rig.leftLowerArm && base.leftLowerArm) {
+			applyPose({ bone: rig.leftLowerArm, base: base.leftLowerArm, delta: idleLower, weight: 0.22 })
+		}
+		if (rig.rightUpperArm && base.rightUpperArm) {
+			applyPose({
+				bone: rig.rightUpperArm,
+				base: base.rightUpperArm,
+				delta: isWaving ? waveUpper : idleUpperR,
+				weight: 0.22,
+			})
+		}
+		if (rig.rightLowerArm && base.rightLowerArm) {
+			applyPose({
+				bone: rig.rightLowerArm,
+				base: base.rightLowerArm,
+				delta: isWaving ? waveLower : idleLower,
+				weight: 0.22,
+			})
+		}
+		if (rig.rightHand && base.rightHand) {
+			applyPose({
+				bone: rig.rightHand,
+				base: base.rightHand,
+				delta: isWaving ? waveHand : new THREE.Quaternion(),
+				weight: 0.28,
+			})
+		}
+
+		if (rig.spine) {
+			const sway = isWaving ? 0 : Math.sin(time * 0.3) * 0.01
+			rig.spine.rotation.y = sway
+		}
+
+		if (rig.head) {
+			if (isThinking) {
+				rig.head.rotation.z = Math.sin(time * 2) * 0.05
+				rig.head.rotation.y = Math.sin(time * 1.5) * 0.08
+			} else if (isSpeaking) {
+				const newMouthOpen = (Math.sin(time * 15) + 1) / 2
+				setMouthOpen(newMouthOpen)
+				rig.head.rotation.y = Math.sin(time * 1.5) * 0.1
+				rig.head.rotation.x = Math.sin(time * 2) * 0.05
+			} else {
+				rig.head.rotation.y = Math.sin(time * 0.5) * 0.03
+				rig.head.rotation.x = 0
+				rig.head.rotation.z = 0
+			}
+		}
+
+		avatarScene.traverse((child) => {
+			if (child instanceof THREE.SkinnedMesh && child.morphTargetInfluences && child.morphTargetDictionary) {
+				const mouthOpenIndex = child.morphTargetDictionary['mouthOpen']
+				const mouthSmileIndex = child.morphTargetDictionary['mouthSmile']
+				const eyeBlinkLeftIndex = child.morphTargetDictionary['eyeBlinkLeft']
+				const eyeBlinkRightIndex = child.morphTargetDictionary['eyeBlinkRight']
+
+				if (mouthOpenIndex !== undefined) {
+					child.morphTargetInfluences[mouthOpenIndex] = isSpeaking ? mouthOpen * 0.5 : 0
+				}
+				if (mouthSmileIndex !== undefined) {
+					child.morphTargetInfluences[mouthSmileIndex] = isWaving ? 0.5 : (isSpeaking ? 0.3 : 0.1)
+				}
+
+				if (eyeBlinkLeftIndex !== undefined && eyeBlinkRightIndex !== undefined) {
+					const blink = Math.sin(time * 0.5) > 0.98 ? 1 : 0
+					child.morphTargetInfluences[eyeBlinkLeftIndex] = blink
+					child.morphTargetInfluences[eyeBlinkRightIndex] = blink
+				}
+			}
+		})
+	})
+
+	return (
+		<group position={[0, -0.95, 0]}>
+			<primitive object={scene} />
+		</group>
+	)
+}
+
+type Avatar3DProps = {
+	isSpeaking: boolean
+	isThinking: boolean
+	isWaving: boolean
+}
+
+export default function Avatar3D({ isSpeaking, isThinking, isWaving }: Avatar3DProps) {
+	return (
+		<div style={{
+			width: '100%',
+			height: 280,
+			borderRadius: 12,
+			overflow: 'hidden',
+			background: 'linear-gradient(180deg, #1a1a2e 0%, #16213e 100%)',
+			marginBottom: 12,
+		}}>
+			<Canvas
+				camera={{ position: [0, 0.4, 2.4], fov: 45 }}
+				style={{ background: 'transparent' }}
+			>
+				<ambientLight intensity={0.8} />
+				<directionalLight position={[5, 5, 5]} intensity={1} />
+				<directionalLight position={[-5, 5, -5]} intensity={0.5} />
+				<AvatarModel isSpeaking={isSpeaking} isThinking={isThinking} isWaving={isWaving} />
+				<OrbitControls
+					enableZoom={false}
+					enablePan={false}
+					enableRotate={false}
+				/>
+			</Canvas>
+			{isThinking && (
+				<div style={{
+					position: 'absolute',
+					bottom: 8,
+					left: '50%',
+					transform: 'translateX(-50%)',
+					background: 'rgba(0,0,0,0.6)',
+					padding: '4px 12px',
+					borderRadius: 12,
+					fontSize: 12,
+					color: 'rgba(255,255,255,0.8)',
+				}}>
+					Pensando...
+				</div>
+			)}
+		</div>
+	)
+}
+
+useGLTF.preload(AVATAR_URL)

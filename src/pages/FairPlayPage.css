@@ -1,0 +1,205 @@
+/* FairPlay Page Styles */
+.fairplay-root {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	background: #050712;
+}
+
+/* Remove margin-top do footer dentro da página fairplay */
+.fairplay-root footer {
+	margin-top: 0 !important;
+}
+
+.fairplay-hero {
+	position: relative;
+	width: 100%;
+	flex: 1;
+	min-height: 600px;
+	overflow: hidden;
+}
+
+.fairplay-globe-section {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+	background: 
+		radial-gradient(1200px 700px at 30% 20%, rgba(112, 240, 255, 0.14), transparent 55%),
+		radial-gradient(900px 700px at 80% 40%, rgba(167, 139, 250, 0.14), transparent 60%),
+		radial-gradient(900px 700px at 55% 80%, rgba(52, 211, 153, 0.12), transparent 60%),
+		#050712;
+}
+
+.fairplay-overlay {
+	position: absolute;
+	top: 80px;
+	left: 0;
+	right: 0;
+	z-index: 10;
+	text-align: center;
+	padding: 0 24px;
+	pointer-events: none;
+}
+
+.fairplay-title {
+	margin: 0;
+	font-size: clamp(32px, 6vw, 64px);
+	font-weight: 800;
+	letter-spacing: -1px;
+	background: linear-gradient(135deg, #fff 0%, rgba(112, 240, 255, 0.9) 100%);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+}
+
+.fairplay-subtitle {
+	margin: 12px auto 0;
+	font-size: clamp(14px, 2vw, 18px);
+	color: rgba(255, 255, 255, 0.68);
+	max-width: 500px;
+	line-height: 1.5;
+}
+
+.fairplay-globe-container {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+}
+
+.fairplay-globe-container > div {
+	width: 100% !important;
+	height: 100% !important;
+}
+
+.fairplay-globe-container canvas {
+	width: 100% !important;
+	height: 100% !important;
+}
+
+.fairplay-instructions {
+	position: absolute;
+	bottom: 32px;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 10;
+	background: rgba(10, 14, 30, 0.7);
+	backdrop-filter: blur(10px);
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	border-radius: 999px;
+	padding: 12px 24px;
+	font-size: 14px;
+	color: rgba(255, 255, 255, 0.8);
+	white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+	.fairplay-hero {
+		min-height: 55vh;
+	}
+	
+	.fairplay-overlay {
+		top: 80px;
+		padding-top: 12px;
+		padding-bottom: 8px;
+		background: linear-gradient(180deg, rgba(5, 7, 18, 0.9) 0%, rgba(5, 7, 18, 0.5) 80%, transparent 100%);
+		z-index: 10;
+	}
+	
+	.fairplay-title {
+		font-size: 20px;
+		line-height: 1.2;
+		color: #fff;
+		-webkit-text-fill-color: #fff;
+		background: none;
+	}
+	
+	.fairplay-subtitle {
+		font-size: 11px;
+		margin-top: 4px;
+		color: rgba(255, 255, 255, 0.8);
+	}
+	
+	.fairplay-globe-container {
+		top: 0;
+		bottom: 0;
+		z-index: 1;
+	}
+	
+	.fairplay-instructions {
+		font-size: 10px;
+		padding: 6px 12px;
+		bottom: 8px;
+		z-index: 10;
+	}
+	
+	/* Footer compacto no mobile - layout 2x2 */
+	.fairplay-root footer {
+		padding-top: 12px !important;
+		padding-bottom: 12px !important;
+	}
+	
+	.fairplay-root footer .container > div:first-child {
+		display: grid !important;
+		grid-template-columns: 1fr 1fr !important;
+		gap: 12px !important;
+		margin-bottom: 8px !important;
+	}
+	
+	.fairplay-root footer h3 {
+		font-size: 13px !important;
+		margin-bottom: 4px !important;
+	}
+	
+	.fairplay-root footer p,
+	.fairplay-root footer span,
+	.fairplay-root footer a {
+		font-size: 11px !important;
+	}
+	
+	.fairplay-root footer .space-y-2 {
+		gap: 2px !important;
+	}
+	
+	.fairplay-root footer .flex.gap-4 {
+		gap: 8px !important;
+	}
+	
+	.fairplay-root footer svg {
+		width: 18px !important;
+		height: 18px !important;
+	}
+}
+
+/* Loading state */
+.fairplay-loading {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 16px;
+	background: rgba(5, 7, 18, 0.9);
+	color: rgba(255, 255, 255, 0.8);
+	font-size: 16px;
+}
+
+.fairplay-loading-spinner {
+	width: 48px;
+	height: 48px;
+	border: 3px solid rgba(112, 240, 255, 0.2);
+	border-top-color: #70f0ff;
+	border-radius: 50%;
+	animation: fairplay-spin 1s linear infinite;
+}
+
+@keyframes fairplay-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}

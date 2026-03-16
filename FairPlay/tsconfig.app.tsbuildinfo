@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/domain.ts","./src/main.tsx","./src/mockData.ts","./src/vite-env.d.ts","./src/components/Avatar3D.tsx","./src/components/ChatWidget.tsx","./src/components/CountryPicker.tsx","./src/components/GlobeHero.tsx","./src/components/VideoModal.tsx","./src/components/VideoRails.tsx","./src/types/react-globe.gl.d.ts"],"version":"5.9.3"}

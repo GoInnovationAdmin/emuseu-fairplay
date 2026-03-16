@@ -1,0 +1,54 @@
+name: Database Backup - eMuseu do Esporte
+
+on:
+  schedule:
+    # Executa diariamente às 00:01 UTC (21:01 horário de Brasília)
+    - cron: '1 0 * * *'
+  workflow_dispatch: # Permite execução manual
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      
+      - name: Install Wrangler
+        run: npm install -g wrangler
+      
+      - name: Configure Cloudflare credentials
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID_EMUSEU }}
+        run: |
+          echo "CLOUDFLARE_API_TOKEN configured"
+          echo "CLOUDFLARE_ACCOUNT_ID configured"
+      
+      - name: Run backup script
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID_EMUSEU }}
+        run: |
+          chmod +x scripts/backup-database.sh
+          ./scripts/backup-database.sh
+      
+      - name: Upload backup artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: emuseu-backup-${{ github.run_number }}
+          path: backups/*.sql
+          retention-days: 30
+      
+      - name: Commit backup to repository
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add backups/*.sql
+          git commit -m "chore: automated database backup $(date +'%Y-%m-%d %H:%M:%S')" || echo "No changes to commit"
+          git push || echo "Nothing to push"
